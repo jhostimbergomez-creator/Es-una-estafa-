@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B5C6B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="¿Es estafa?">
+<title>¿Es una estafa?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F2F6F8;--card:#FFFFFF;--ink:#14232E;--muted:#47596A;--line:#C9D6DE;
+  --brand:#0B5C6B;--brand-ink:#FFFFFF;
+  --red:#B3261E;--red-bg:#FCE9E7;--amber:#8A4B00;--amber-bg:#FFF0D6;--green:#1B6B3E;--green-bg:#E3F4EA;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A21;--card:#18262F;--ink:#EAF1F5;--muted:#A9BAC6;--line:#2E4250;
+    --brand:#4FB6C8;--brand-ink:#08222A;
+    --red:#FF9A91;--red-bg:#3A1B19;--amber:#FFC46B;--amber-bg:#3A2A0E;--green:#7FD9A3;--green-bg:#12301F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A21;--card:#18262F;--ink:#EAF1F5;--muted:#A9BAC6;--line:#2E4250;
+  --brand:#4FB6C8;--brand-ink:#08222A;
+  --red:#FF9A91;--red-bg:#3A1B19;--amber:#FFC46B;--amber-bg:#3A2A0E;--green:#7FD9A3;--green-bg:#12301F;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:20px 18px 48px}
+h1{font-size:32px;line-height:1.2;margin:8px 0 12px}
+h2{font-size:26px;line-height:1.25;margin:0 0 12px}
+h3{font-size:21px;margin:22px 0 8px}
+p{margin:0 0 14px}
+.muted{color:var(--muted);font-size:18px}
+button,.btn{font:inherit;font-weight:700;display:block;width:100%;min-height:64px;padding:14px 18px;margin:0 0 12px;border-radius:14px;border:2px solid var(--brand);background:var(--card);color:var(--ink);text-align:left;cursor:pointer;text-decoration:none}
+button.primary,.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+button.small{min-height:48px;font-size:18px;width:auto;display:inline-block;margin:0 8px 8px 0}
+button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
+.row{display:grid;grid-template-columns:1fr;gap:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 20px}
+.bar i{display:block;height:100%;background:var(--brand);width:0}
+.q{font-size:28px;line-height:1.3;font-weight:700;margin:0 0 10px}
+.hint{color:var(--muted);font-size:18px;margin-bottom:22px}
+textarea{width:100%;min-height:180px;font:inherit;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.level{border-radius:16px;padding:18px;margin-bottom:18px;border:3px solid}
+.level h2{margin:0 0 6px}
+.level.alto{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.level.medio{background:var(--amber-bg);border-color:var(--amber);color:var(--amber)}
+.level.bajo{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.level p{color:var(--ink);margin:0}
+ul{padding-left:24px;margin:0 0 14px}
+li{margin-bottom:10px}
+.sig{border-left:6px solid var(--amber);padding:6px 12px;margin-bottom:12px;background:var(--card);border-radius:0 10px 10px 0}
+.sos{border-color:var(--red);color:var(--red)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer;min-height:40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+.top button{margin:0;width:auto;min-height:44px;font-size:17px;padding:8px 14px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+
+<script>
+var QS=[
+ {t:"¿Le piden dinero, una transferencia o una recarga?",h:"Por ejemplo: Nequi, Daviplata, giros, tarjetas de regalo.",w:3,tip:"No envíe dinero. Ninguna entidad seria cobra por mensaje o llamada para entregarle algo."},
+ {t:"¿Le piden claves, códigos que le llegan por mensaje o los números de su tarjeta?",h:"Un banco jamás pide su clave, su token ni el código del mensaje.",w:4,tip:"Nunca dé claves ni códigos. Cuelgue y llame al número que aparece detrás de su tarjeta."},
+ {t:"¿Le dicen que debe actuar YA o le pasará algo malo?",h:"Por ejemplo: cuenta bloqueada, multa, demanda, que se la llevan presa.",w:3,tip:"La prisa es la herramienta del estafador. Tómese su tiempo y consulte a alguien."},
+ {t:"¿Le dicen que ganó un premio, una herencia o un sorteo en el que usted no se inscribió?",h:"Nadie gana premios de concursos que no ha jugado.",w:3,tip:"Si no participó, no ganó. Ignore el mensaje."},
+ {t:"¿Le piden que no le cuente a nadie, ni a su familia?",h:"El secreto es una señal muy fuerte de estafa.",w:3,tip:"Cuéntele a un familiar o vecino de confianza antes de hacer cualquier cosa."},
+ {t:"¿Le piden entrar a un enlace o instalar un programa que llegó en el mensaje?",h:"Enlaces raros, acortados o que usted no pidió.",w:3,tip:"No toque el enlace. Si cree que es real, entre usted mismo a la página oficial."},
+ {t:"¿Alguien dice ser un familiar con \u201Cnúmero nuevo\u201D o en una emergencia?",h:"Hijo, nieto, sobrino... pidiendo plata urgente.",w:3,tip:"Llame al familiar a su número de siempre antes de enviar nada."},
+ {t:"¿Dice ser de un banco, la DIAN, la Policía u otra entidad, y usted no lo estaba esperando?",h:"Llamada, WhatsApp o mensaje que usted no pidió.",w:3,tip:"Cuelgue. Llame usted a la entidad por su número oficial."},
+ {t:"¿Le ofrecen ganar dinero fácil, inversiones o un préstamo sin papeleo?",h:"Ganancias muy grandes en poco tiempo.",w:2,tip:"Si promete mucho y rápido, desconfíe. Pregunte antes en su banco."},
+ {t:"¿Le piden pagar algo por adelantado para recibir un préstamo, premio o paquete?",h:"Un \u201Cseguro\u201D, un \u201Cimpuesto\u201D o un \u201Cenvío\u201D antes de entregarle.",w:3,tip:"Los pagos por adelantado son una trampa clásica. No pague."},
+ {t:"¿La persona o el número es desconocido, o el mensaje tiene errores raros?",h:"Letras mal escritas, saludos extraños, número que no conoce.",w:1,tip:"Si no conoce el número, no responda."}
+];
+var KW=[
+ {n:"Presión para actuar rápido",e:"Los estafadores le meten prisa para que no piense.",r:/urgente|inmediat|hoy mismo|[uú]ltim[oa]s? horas|de inmediato|ahora mismo|[uú]ltimo aviso|en 24 horas/i},
+ {n:"Premios o sorteos",e:"Nadie gana lo que no ha jugado.",r:/ganaste|ganó|gan[oó] un|premio|sorteo|felicitaciones|herencia|elegid[oa]/i},
+ {n:"Piden dinero",e:"Piden que usted envíe plata o recargas.",r:/transfer|consign|dep[oó]sit|giro|nequi|daviplata|recarga|env[ií]e (el )?dinero|pagar|cr[ií]pto|bitcoin/i},
+ {n:"Piden claves o códigos",e:"Ninguna entidad le pide su clave ni códigos por mensaje.",r:/clave|contrase[nñ]a|c[oó]digo|token|otp|cvv|\bpin\b|n[uú]mero de (su )?tarjeta|datos (personales|bancarios)/i},
+ {n:"Enlace sospechoso",e:"No toque enlaces que usted no pidió.",r:/https?:\/\/|www\.|bit\.ly|tinyurl|\.xyz|\.top|click aqu[ií]|haga clic|ingrese al enlace/i},
+ {n:"Amenazas o bloqueos",e:"Amenazan con bloquear o sancionar para asustarle.",r:/bloquead|suspendid|cancelad|embargo|demanda|multa|dian\b|fiscal[ií]a|ser[aá] reportad|denuncia/i},
+ {n:"Dice ser un familiar",e:"Verifique llamando al familiar a su número de siempre.",r:/n[uú]mero nuevo|cambi[eé] de n[uú]mero|soy tu (hij|nieto|sobrin|herman)|mam[aá]|abuel[oa]|accidente|secuestr/i},
+ {n:"Pide secreto",e:"Quien le pide secreto quiere que nadie le advierta.",r:/no (le )?(diga|cuente|comente)|en secreto|confidencial|no se lo diga/i},
+ {n:"Oferta de dinero fácil",e:"Promesas de ganancias rápidas son señal de fraude.",r:/ganancias?|inversi[oó]n|pr[eé]stamo|sin papeleo|sin (codeudor|estudio)|dinero f[aá]cil|trabajo desde casa/i}
+];
+var app=document.getElementById("app"),ans=[],idx=0;
+
+function h(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function barra(){return '<div class="top"><strong>¿Es una estafa?</strong><button onclick="home()" aria-label="Volver al inicio">Inicio</button></div>'}
+
+function home(){
+ ans=[];idx=0;
+ app.innerHTML=
+ '<h1>¿Será una estafa?</h1>'+
+ '<p>Le hacemos unas preguntas sencillas y le decimos qué hacer. No guardamos nada de lo que usted escribe.</p>'+
+ '<button class="primary" onclick="startQuiz()">Responder preguntas<br><span class="muted" style="color:inherit;font-weight:400">Para una llamada, mensaje o persona sospechosa</span></button>'+
+ '<button onclick="textPage()">Pegar un mensaje<br><span class="muted" style="font-weight:400">Revisamos el texto por usted</span></button>'+
+ '<button class="sos" onclick="sos()">Ya caí en una estafa<br><span style="font-weight:400">Qué hacer ahora mismo</span></button>'+
+ '<h3>Regla de oro</h3><div class="card"><p><strong>Ante la duda, no haga nada y cuelgue.</strong> Luego consulte a un familiar o llame usted mismo a la entidad.</p></div>'+
+ '<details><summary>Cómo dejar esta app en mi celular</summary>'+
+ '<p><strong>Android (Chrome):</strong> toque los tres puntos arriba a la derecha y elija <em>Instalar aplicación</em> o <em>Agregar a la pantalla principal</em>.</p>'+
+ '<p><strong>iPhone (Safari):</strong> toque el botón de compartir (cuadro con flecha) y elija <em>Agregar a inicio</em>.</p>'+
+ '<p><strong>Computador:</strong> en Chrome, abra el menú de tres puntos y busque <em>Instalar</em> o <em>Crear acceso directo</em>.</p></details>';
+ window.scrollTo(0,0);
+}
+
+function startQuiz(){ans=[];idx=0;quiz()}
+function quiz(){
+ var q=QS[idx],p=Math.round(idx/QS.length*100);
+ app.innerHTML=barra()+
+ '<p class="muted">Pregunta '+(idx+1)+' de '+QS.length+'</p>'+
+ '<div class="bar" role="progressbar" aria-valuenow="'+p+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+p+'%"></i></div>'+
+ '<p class="q">'+q.t+'</p><p class="hint">'+q.h+'</p>'+
+ '<button class="primary" onclick="answer(1)">Sí</button>'+
+ '<button onclick="answer(0)">No</button>'+
+ '<button onclick="answer(.5)">No estoy seguro(a)</button>'+
+ (idx>0?'<button class="small" onclick="back()">Volver a la anterior</button>':'');
+ window.scrollTo(0,0);
+}
+function answer(v){ans[idx]=v;idx++;if(idx>=QS.length)result();else quiz()}
+function back(){idx--;quiz()}
+
+function level(score,crit){
+ if(crit||score>=6)return "alto";
+ if(score>=3)return "medio";
+ return "bajo";
+}
+var BASE={
+ alto:["No responda, no pague y no entregue ningún dato.","Cuelgue o deje de contestar el mensaje.","Bloquee el número.","Cuéntele a un familiar o vecino de confianza.","Si dio datos o dinero, vaya a <strong>Ya caí en una estafa</strong>."],
+ medio:["Pare y no haga nada todavía.","Verifique: llame usted a la entidad o al familiar por su número de siempre.","Consulte con alguien de confianza antes de responder.","Si no puede comprobarlo, trátelo como estafa."],
+ bajo:["Aun así, no dé claves ni dinero sin verificar.","Si algo le genera duda, consulte a un familiar.","Cuando quiera, vuelva a hacer la prueba con otro mensaje."]
+};
+var MSG={
+ alto:["Muy probable estafa","Varias señales de alerta coinciden. Lo más seguro es no seguir adelante."],
+ medio:["Puede ser estafa","Hay señales de alerta. Verifique antes de hacer cualquier cosa."],
+ bajo:["Pocas señales de alerta","Por lo que usted cuenta, no vemos señales claras. La prudencia siempre ayuda."]
+};
+function result(){
+ var score=0,tips=[],crit=false,i;
+ for(i=0;i<QS.length;i++){
+  var v=ans[i]||0;score+=v*QS[i].w;
+  if(v>0)tips.push(QS[i].tip);
+  if(v===1&&(i===1||i===0))crit=true;
+ }
+ show(level(score,crit),tips,[]);
+}
+function show(lv,tips,sigs){
+ var m=MSG[lv];
+ var html=barra()+'<div class="level '+lv+'"><h2>'+m[0]+'</h2><p>'+m[1]+'</p></div>';
+ if(sigs.length){
+  html+='<h3>Señales que encontramos</h3>';
+  sigs.forEach(function(s){html+='<div class="sig"><strong>'+s.n+'</strong><br>'+s.e+'</div>'});
+ }
+ html+='<h3>Qué hacer</h3><ul>';
+ BASE[lv].forEach(function(t){html+='<li>'+t+'</li>'});
+ html+='</ul>';
+ if(tips.length){
+  html+='<h3>Según lo que usted contestó</h3><ul>';
+  tips.slice(0,4).forEach(function(t){html+='<li>'+t+'</li>'});
+  html+='</ul>';
+ }
+ html+='<div class="card"><strong>Recuerde:</strong> esta herramienta orienta, no es una garantía. Ante la duda, consulte a su banco o a un familiar.</div>'+
+ '<button class="primary" onclick="startQuiz()">Revisar otro caso</button>'+
+ '<button onclick="home()">Volver al inicio</button>'+
+ '<button class="sos" onclick="sos()">Ya caí en una estafa</button>';
+ app.innerHTML=html;window.scrollTo(0,0);
+}
+
+function textPage(){
+ app.innerHTML=barra()+'<h2>Pegue el mensaje aquí</h2>'+
+ '<p class="hint">Copie el mensaje que recibió (WhatsApp, SMS o correo) y péguelo abajo. Todo se revisa en su teléfono, no se envía a ningún lado.</p>'+
+ '<textarea id="msg" aria-label="Mensaje a revisar" placeholder="Pegue aquí el mensaje..."></textarea>'+
+ '<button class="primary" style="margin-top:14px" onclick="analyze()">Revisar mensaje</button>'+
+ '<p class="muted" id="err" role="alert"></p>';
+}
+function analyze(){
+ var t=document.getElementById("msg").value.trim();
+ if(t.length<8){document.getElementById("err").textContent="Escriba o pegue un mensaje un poco más largo.";return}
+ var sigs=[],score=0,strong=false;
+ KW.forEach(function(k,i){
+  if(k.r.test(t)){sigs.push(k);score+=(i===3||i===2)?3:2;if(i===3)strong=true}
+ });
+ var lv=level(score,strong&&sigs.length>1);
+ if(!sigs.length){
+  show("bajo",["No encontramos palabras de alerta, pero un mensaje puede ser estafa aunque no las tenga. Si no conoce a quien lo envía, no responda."],[]);
+ }else show(lv,[],sigs);
+}
+
+function sos(){
+ app.innerHTML=barra()+'<div class="level alto"><h2>Calma, aún se puede actuar</h2><p>Mientras más rápido actúe, mejor. No se culpe: estas personas engañan a mucha gente.</p></div>'+
+ '<h3>Haga esto ahora, en orden</h3><ul>'+
+ '<li><strong>Llame a su banco</strong> al número que está detrás de su tarjeta. Pida bloquear tarjetas, cuentas y claves.</li>'+
+ '<li><strong>Cambie sus claves</strong> (banco, correo, WhatsApp) desde un dispositivo seguro.</li>'+
+ '<li>Si instaló algún programa, <strong>desinstálelo</strong> y pida ayuda a un familiar.</li>'+
+ '<li><strong>Guarde las pruebas</strong>: pantallazos, números de teléfono, comprobantes de pago.</li>'+
+ '<li><strong>Denuncie.</strong> Puede llamar a la línea 122 de la Fiscalía o al 123 si está en peligro. También existe el CAI Virtual de la Policía Nacional (caivirtual.policia.gov.co).</li>'+
+ '<li><strong>Cuéntele a su familia.</strong> Pedir ayuda no es vergüenza.</li></ul>'+
+ '<div class="card muted">Los números pueden cambiar. Confirme siempre en la página oficial de la entidad.</div>'+
+ '<button onclick="home()">Volver al inicio</button>';
+ window.scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
