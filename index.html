@@ -55,6 +55,16 @@ header.solid{height:60px;background:var(--glass);box-shadow:0 1px 0 var(--line);
 .icon:hover{background:var(--chip);color:var(--ink)}
 main{position:relative;max-width:640px;margin:0 auto;padding:8px 18px 140px}
 .view{position:relative;isolation:isolate;animation:rise .45s var(--ease) both}
+.hero{position:relative;overflow:hidden;margin:8px 0 20px;padding:26px 24px 22px;border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);border-radius:30px;background:linear-gradient(145deg,#103640,#155766 64%,#126a70);color:#F8FCFA;box-shadow:0 18px 42px rgba(12,67,77,.15)}
+.hero:after{content:"";position:absolute;width:190px;height:190px;right:-72px;top:-86px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 20px rgba(255,255,255,.035),0 0 0 42px rgba(255,255,255,.025);pointer-events:none}
+.hero-kicker{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:7px 12px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.09);font-size:14px;font-weight:700;letter-spacing:.04em}
+.hero-kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:#B9F1D5;box-shadow:0 0 0 4px rgba(185,241,213,.15)}
+.hero h1{position:relative;z-index:1;max-width:430px;margin:0 0 12px;font-size:clamp(36px,9vw,48px);letter-spacing:-.035em}
+.hero>p{position:relative;z-index:1;max-width:490px;margin:0 0 22px;color:rgba(248,252,250,.88);font-size:19px;line-height:1.48}
+.hero .opt.primary{position:relative;z-index:1;margin:0;background:#D7F7E6;color:#12362F;box-shadow:none}
+.hero .opt.primary i{background:rgba(18,54,47,.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:linear-gradient(145deg,#12363c,#164b50 64%,#145258);box-shadow:0 18px 42px rgba(0,0,0,.24)}}
+:root[data-theme="dark"] .hero{background:linear-gradient(145deg,#12363c,#164b50 64%,#145258);box-shadow:0 18px 42px rgba(0,0,0,.24)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .glow{position:absolute;inset:-90px -40px auto;height:420px;z-index:-1;pointer-events:none;background:radial-gradient(60% 100% at 50% 0,color-mix(in srgb,var(--g) 30%,transparent),transparent)}
 h1{font-size:clamp(32px,8vw,42px);line-height:1.12;letter-spacing:-.02em;margin:8px 0 12px}
@@ -171,9 +181,9 @@ window.addEventListener("scroll",function(){HDR.classList.toggle("solid",window.
 function home(){
  ans=[];idx=0;
  view(0,
- '<h1>¿Será una estafa?</h1>'+
+ '<section class="hero"><div class="hero-kicker">ORIENTACIÓN SEGURA · GRATIS</div><h1>¿Será una estafa?</h1>'+
  '<p>Le hacemos unas preguntas sencillas y le decimos qué hacer. No guardamos nada de lo que usted escribe.</p>'+
- opt("primary","quiz","Responder preguntas","Para una llamada, mensaje o persona sospechosa","startQuiz()")+
+ opt("primary","quiz","Responder preguntas","Para una llamada, mensaje o persona sospechosa","startQuiz()")+'</section>'+
  opt("","msg","Pegar un mensaje","Revisamos el texto por usted","textPage()")+
  opt("sos","sos","Ya caí en una estafa","Qué hacer ahora mismo","sos()")+
  '<h3>Regla de oro</h3><div class="card"><p style="margin:0"><strong>Ante la duda, no haga nada y cuelgue.</strong> Luego consulte a un familiar o llame usted mismo a la entidad.</p></div>'+

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "estafa-proyecto-kit",
+  "version": "0.1.0",
+  "description": "Instrucciones para el proyecto web ¿Es estafa?: respuestas breves, búsqueda previa de herramientas y adaptación visual.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Kit del proyecto ¿Es estafa?",
+        "shortDescription": "Skills para el proyecto web",
+        "longDescription": "Guía de respuestas breves, búsqueda de capacidades existentes y adaptación accesible de referencias visuales para el sitio ¿Es estafa?.",
+        "developerName": "Proyecto ¿Es estafa?",
+        "category": "Productivity",
+        "capabilities": ["Interactive"],
+        "defaultPrompt": "Ayúdame con el proyecto ¿Es estafa? y aplica sus skills."
+      }
+    }
+  }
+}
