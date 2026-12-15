@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="¿Es estafa?">
 <title>¿Es una estafa?</title>
+<!-- Diseño visual inspirado en la interfaz de Mochy Music (github.com/realidkroo/mochy-music): barra inferior en píldora, resorte al tocar, fondo punteado, paleta oscura y acordeón. Sin copiar código. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
@@ -15,64 +16,103 @@
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#F2F6F8;--card:#FFFFFF;--ink:#14232E;--muted:#47596A;--line:#C9D6DE;
-  --brand:#0B5C6B;--brand-ink:#FFFFFF;
+  --bg:#F2F6F8;--card:#FFFFFF;--ink:#14232E;--muted:#47596A;--line:#C9D6DE;--chip:#E1EAEF;
+  --dot:rgba(20,35,46,.09);--glass:rgba(242,246,248,.84);
+  --brand:#0B5C6B;--brand-ink:#FFFFFF;--focus:#8A4B00;
   --red:#B3261E;--red-bg:#FCE9E7;--amber:#8A4B00;--amber-bg:#FFF0D6;--green:#1B6B3E;--green-bg:#E3F4EA;
+  --font:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0F1A21;--card:#18262F;--ink:#EAF1F5;--muted:#A9BAC6;--line:#2E4250;
-    --brand:#4FB6C8;--brand-ink:#08222A;
-    --red:#FF9A91;--red-bg:#3A1B19;--amber:#FFC46B;--amber-bg:#3A2A0E;--green:#7FD9A3;--green-bg:#12301F;
+    --bg:#0e0e0f;--card:#161618;--ink:#F3F3F6;--muted:#B4B4BC;--line:#2a2a2e;--chip:#26262b;
+    --dot:rgba(255,255,255,.07);--glass:rgba(19,19,19,.82);
+    --brand:#4FB6C8;--brand-ink:#08222A;--focus:#f5e27a;
+    --red:#ff6b5e;--red-bg:#3A1B19;--amber:#ffb340;--amber-bg:#3A2A0E;--green:#30d158;--green-bg:#12301F;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0F1A21;--card:#18262F;--ink:#EAF1F5;--muted:#A9BAC6;--line:#2E4250;
-  --brand:#4FB6C8;--brand-ink:#08222A;
-  --red:#FF9A91;--red-bg:#3A1B19;--amber:#FFC46B;--amber-bg:#3A2A0E;--green:#7FD9A3;--green-bg:#12301F;
+  --bg:#0e0e0f;--card:#161618;--ink:#F3F3F6;--muted:#B4B4BC;--line:#2a2a2e;--chip:#26262b;
+  --dot:rgba(255,255,255,.07);--glass:rgba(19,19,19,.82);
+  --brand:#4FB6C8;--brand-ink:#08222A;--focus:#f5e27a;
+  --red:#ff6b5e;--red-bg:#3A1B19;--amber:#ffb340;--amber-bg:#3A2A0E;--green:#30d158;--green-bg:#12301F;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
-main{max-width:640px;margin:0 auto;padding:20px 18px 48px}
-h1{font-size:32px;line-height:1.2;margin:8px 0 12px}
-h2{font-size:26px;line-height:1.25;margin:0 0 12px}
-h3{font-size:21px;margin:22px 0 8px}
+html{scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px;color:var(--ink);font:400 20px/1.55 var(--font);min-height:100vh;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--glass);z-index:19}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;height:76px;transition:height .35s var(--ease),background-color .3s,box-shadow .3s}
+header.solid{height:60px;background:var(--glass);box-shadow:0 1px 0 var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hd{max-width:640px;height:100%;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:var(--ink);background:none;border:0;padding:6px 4px;cursor:pointer;font-family:inherit}
+.brand svg{width:34px;height:34px;color:var(--brand);stroke-width:2.6}
+.icon{width:48px;height:48px;border:0;border-radius:14px;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.icon:hover{background:var(--chip);color:var(--ink)}
+main{position:relative;max-width:640px;margin:0 auto;padding:8px 18px 140px}
+.view{position:relative;isolation:isolate;animation:rise .45s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.glow{position:absolute;inset:-90px -40px auto;height:420px;z-index:-1;pointer-events:none;background:radial-gradient(60% 100% at 50% 0,color-mix(in srgb,var(--g) 30%,transparent),transparent)}
+h1{font-size:clamp(32px,8vw,42px);line-height:1.12;letter-spacing:-.02em;margin:8px 0 12px}
+h2{font-size:26px;line-height:1.25;margin:0 0 8px}
+h3{font-size:22px;margin:26px 0 10px}
 p{margin:0 0 14px}
 .muted{color:var(--muted);font-size:18px}
-button,.btn{font:inherit;font-weight:700;display:block;width:100%;min-height:64px;padding:14px 18px;margin:0 0 12px;border-radius:14px;border:2px solid var(--brand);background:var(--card);color:var(--ink);text-align:left;cursor:pointer;text-decoration:none}
-button.primary,.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
-button.small{min-height:48px;font-size:18px;width:auto;display:inline-block;margin:0 8px 8px 0}
-button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
-.row{display:grid;grid-template-columns:1fr;gap:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
-.bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 20px}
-.bar i{display:block;height:100%;background:var(--brand);width:0}
+.opt{font:inherit;font-weight:700;display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 22px 12px 14px;margin:0 0 12px;border:0;border-radius:32px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 0 0 1px var(--line);transition:transform .42s var(--spring),background-color .2s}
+.opt:active,nav button:active{transform:scale(.96);transition:transform .12s ease-out}
+.opt.no-i{padding-left:24px}
+.opt i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--chip);flex:none}
+.opt small{display:block;font-weight:400;font-size:17px;line-height:1.35;opacity:.85}
+.opt.primary{background:var(--brand);color:var(--brand-ink);box-shadow:none}
+.opt.primary i{background:rgba(255,255,255,.22)}
+.opt.sos{color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.opt.sos i{background:var(--red-bg)}
+.opt.small{width:auto;min-height:52px;font-size:18px;padding:8px 22px;display:inline-flex}
+.card{background:var(--card);border-radius:28px;padding:20px;margin-bottom:16px;box-shadow:0 0 0 1px var(--line)}
+.bar{height:14px;border-radius:99px;background:var(--chip);overflow:hidden;margin:6px 0 22px}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .5s var(--ease)}
 .q{font-size:28px;line-height:1.3;font-weight:700;margin:0 0 10px}
 .hint{color:var(--muted);font-size:18px;margin-bottom:22px}
-textarea{width:100%;min-height:180px;font:inherit;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
-.level{border-radius:16px;padding:18px;margin-bottom:18px;border:3px solid}
-.level h2{margin:0 0 6px}
-.level.alto{background:var(--red-bg);border-color:var(--red);color:var(--red)}
-.level.medio{background:var(--amber-bg);border-color:var(--amber);color:var(--amber)}
-.level.bajo{background:var(--green-bg);border-color:var(--green);color:var(--green)}
-.level p{color:var(--ink);margin:0}
-ul{padding-left:24px;margin:0 0 14px}
-li{margin-bottom:10px}
-.sig{border-left:6px solid var(--amber);padding:6px 12px;margin-bottom:12px;background:var(--card);border-radius:0 10px 10px 0}
-.sos{border-color:var(--red);color:var(--red)}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px}
-summary{font-weight:700;cursor:pointer;min-height:40px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
-.top button{margin:0;width:auto;min-height:44px;font-size:17px;padding:8px 14px}
-.hidden{display:none}
+textarea{width:100%;min-height:180px;font:inherit;padding:16px;border-radius:24px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.level{display:flex;gap:16px;align-items:center;border-radius:28px;padding:20px;margin-bottom:18px;border:3px solid currentColor}
+.level h2{margin:0 0 4px}.level p{color:var(--ink);margin:0}
+.level .bd{width:56px;height:56px;border-radius:50%;background:currentColor;display:grid;place-items:center;flex:none}
+.level .bd svg{width:30px;height:30px;stroke:var(--bg);stroke-width:3}
+.alto{background:var(--red-bg);color:var(--red)}.medio{background:var(--amber-bg);color:var(--amber)}.bajo{background:var(--green-bg);color:var(--green)}
+ul{padding-left:24px;margin:0 0 14px}li{margin-bottom:10px}
+.sig{border-radius:22px;padding:12px 16px;margin-bottom:10px;background:var(--card);box-shadow:inset 6px 0 0 var(--amber),0 0 0 1px var(--line)}
+.faq{background:var(--card);border-radius:32px;padding:10px 14px;box-shadow:0 0 0 1px var(--line);margin-bottom:16px}
+.fi+.fi{box-shadow:inset 0 1px 0 var(--line)}
+.fq{font:inherit;font-weight:700;width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 6px;min-height:64px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;border-radius:18px}
+.fq i{width:32px;height:32px;border-radius:50%;background:var(--chip);display:grid;place-items:center;flex:none;transition:transform .32s var(--ease),background-color .2s,color .2s}
+.fq svg{width:16px;height:16px;stroke-width:2.6}
+.fi.open .fq i{transform:rotate(45deg);background:var(--ink);color:var(--bg)}
+.fw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s var(--ease)}
+.fi.open .fw{grid-template-rows:1fr}
+.fa{overflow:hidden;visibility:hidden;transition:visibility 0s .34s}
+.fi.open .fa{visibility:visible;transition-delay:0s}
+.fa p{padding:0 6px 14px;color:var(--muted);margin:0}
+nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 24px),500px);z-index:30;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:999px;background:var(--glass);box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.hl{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:999px;background:var(--chip);transform:translateX(calc(var(--i,0)*100%));transition:transform .42s cubic-bezier(.3,1.25,.5,1)}
+nav button{position:relative;z-index:1;font:inherit;font-weight:700;font-size:15px;min-height:62px;border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:999px;cursor:pointer;transition:transform .42s var(--spring),color .2s}
+nav button[aria-current]{color:var(--ink)}
+nav button.r{color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 </style>
 </head>
 <body>
+<header id="top"><div class="hd">
+ <button class="brand" onclick="home()" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-3 7.7-7 9.5-4-1.8-7-4.9-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>¿Es estafa?</button>
+ <button class="icon" id="tg" onclick="theme()" aria-label="Cambiar entre tema claro y oscuro"></button>
+</div></header>
 <main id="app" aria-live="polite"></main>
+<nav id="nav" aria-label="Secciones"><span class="hl"></span>
+ <button onclick="home()"></button><button onclick="startQuiz()"></button><button onclick="textPage()"></button><button class="r" onclick="sos()"></button>
+</nav>
 
 <script>
 var QS=[
@@ -99,39 +139,62 @@ var KW=[
  {n:"Pide secreto",e:"Quien le pide secreto quiere que nadie le advierta.",r:/no (le )?(diga|cuente|comente)|en secreto|confidencial|no se lo diga/i},
  {n:"Oferta de dinero fácil",e:"Promesas de ganancias rápidas son señal de fraude.",r:/ganancias?|inversi[oó]n|pr[eé]stamo|sin papeleo|sin (codeudor|estudio)|dinero f[aá]cil|trabajo desde casa/i}
 ];
-var app=document.getElementById("app"),ans=[],idx=0;
+var app=document.getElementById("app"),NAV=document.getElementById("nav"),HDR=document.getElementById("top"),ans=[],idx=0;
 
-function h(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function barra(){return '<div class="top"><strong>¿Es una estafa?</strong><button onclick="home()" aria-label="Volver al inicio">Inicio</button></div>'}
+var P={
+ home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',
+ quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/>',
+ msg:'<path d="M5 5h14v11H10l-5 4z"/><path d="M9 10h6"/>',
+ sos:'<path d="M12 3l9.5 16.5h-19z"/><path d="M12 10v4M12 17h.01"/>',
+ alto:'<path d="M7 7l10 10M17 7L7 17"/>',medio:'<path d="M12 6v8M12 18h.01"/>',bajo:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'
+};
+function ic(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+P[k]+'</svg>'}
+
+/* barra inferior en píldora: el resalte se desliza con resorte */
+(function(){var b=NAV.querySelectorAll("button"),k=[["home","Inicio"],["quiz","Preguntas"],["msg","Mensaje"],["sos","Ayuda"]];
+ for(var i=0;i<4;i++)b[i].innerHTML=ic(k[i][0])+'<span>'+k[i][1]+'</span>'})();
+function setTab(i){NAV.style.setProperty("--i",i);[].forEach.call(NAV.querySelectorAll("button"),function(b,j){if(j===i)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")})}
+function view(i,html,glow){setTab(i);app.innerHTML='<div class="view">'+(glow?'<div class="glow" style="--g:var(--'+glow+')"></div>':'')+html+'</div>';window.scrollTo(0,0)}
+function opt(c,i,t,s,f){return '<button class="opt '+c+(i?'':' no-i')+'" onclick="'+f+'">'+(i?'<i>'+ic(i)+'</i>':'')+'<span>'+t+(s?'<small>'+s+'</small>':'')+'</span></button>'}
+function acc(items){var o='<div class="faq">';items.forEach(function(x){o+='<div class="fi"><button class="fq" aria-expanded="false" onclick="tg(this)"><span>'+x[0]+'</span><i>'+ic("plus")+'</i></button><div class="fw"><div class="fa"><p>'+x[1]+'</p></div></div></div>'});return o+'</div>'}
+function tg(b){var it=b.parentNode,o=it.classList.toggle("open");b.setAttribute("aria-expanded",o)}
+
+/* tema claro / oscuro (guarda solo esa preferencia, nunca lo que usted escribe) */
+function dark(){var t=document.documentElement.dataset.theme;return t?t==="dark":window.matchMedia("(prefers-color-scheme:dark)").matches}
+function paintToggle(){document.getElementById("tg").innerHTML=ic(dark()?"sun":"moon")}
+function theme(){var n=dark()?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("tema",n)}catch(e){}paintToggle()}
+try{var sv=localStorage.getItem("tema");if(sv)document.documentElement.dataset.theme=sv}catch(e){}
+paintToggle();
+window.addEventListener("scroll",function(){HDR.classList.toggle("solid",window.scrollY>8)},{passive:true});
 
 function home(){
  ans=[];idx=0;
- app.innerHTML=
+ view(0,
  '<h1>¿Será una estafa?</h1>'+
  '<p>Le hacemos unas preguntas sencillas y le decimos qué hacer. No guardamos nada de lo que usted escribe.</p>'+
- '<button class="primary" onclick="startQuiz()">Responder preguntas<br><span class="muted" style="color:inherit;font-weight:400">Para una llamada, mensaje o persona sospechosa</span></button>'+
- '<button onclick="textPage()">Pegar un mensaje<br><span class="muted" style="font-weight:400">Revisamos el texto por usted</span></button>'+
- '<button class="sos" onclick="sos()">Ya caí en una estafa<br><span style="font-weight:400">Qué hacer ahora mismo</span></button>'+
- '<h3>Regla de oro</h3><div class="card"><p><strong>Ante la duda, no haga nada y cuelgue.</strong> Luego consulte a un familiar o llame usted mismo a la entidad.</p></div>'+
- '<details><summary>Cómo dejar esta app en mi celular</summary>'+
- '<p><strong>Android (Chrome):</strong> toque los tres puntos arriba a la derecha y elija <em>Instalar aplicación</em> o <em>Agregar a la pantalla principal</em>.</p>'+
- '<p><strong>iPhone (Safari):</strong> toque el botón de compartir (cuadro con flecha) y elija <em>Agregar a inicio</em>.</p>'+
- '<p><strong>Computador:</strong> en Chrome, abra el menú de tres puntos y busque <em>Instalar</em> o <em>Crear acceso directo</em>.</p></details>';
- window.scrollTo(0,0);
+ opt("primary","quiz","Responder preguntas","Para una llamada, mensaje o persona sospechosa","startQuiz()")+
+ opt("","msg","Pegar un mensaje","Revisamos el texto por usted","textPage()")+
+ opt("sos","sos","Ya caí en una estafa","Qué hacer ahora mismo","sos()")+
+ '<h3>Regla de oro</h3><div class="card"><p style="margin:0"><strong>Ante la duda, no haga nada y cuelgue.</strong> Luego consulte a un familiar o llame usted mismo a la entidad.</p></div>'+
+ '<h3>Preguntas frecuentes</h3>'+
+ acc([
+  ["¿Guardan lo que escribo?","No. Todo se revisa en su teléfono y no se envía a ningún lado."],
+  ["Dejar esta app en mi celular (Android)","En Chrome, toque los tres puntos arriba a la derecha y elija <em>Instalar aplicación</em> o <em>Agregar a la pantalla principal</em>."],
+  ["Dejar esta app en mi celular (iPhone)","En Safari, toque el botón de compartir (cuadro con flecha) y elija <em>Agregar a inicio</em>."],
+  ["Dejar esta app en el computador","En Chrome, abra el menú de tres puntos y busque <em>Instalar</em> o <em>Crear acceso directo</em>."]
+ ]));
 }
 
 function startQuiz(){ans=[];idx=0;quiz()}
 function quiz(){
  var q=QS[idx],p=Math.round(idx/QS.length*100);
- app.innerHTML=barra()+
+ view(1,
  '<p class="muted">Pregunta '+(idx+1)+' de '+QS.length+'</p>'+
  '<div class="bar" role="progressbar" aria-valuenow="'+p+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+p+'%"></i></div>'+
  '<p class="q">'+q.t+'</p><p class="hint">'+q.h+'</p>'+
- '<button class="primary" onclick="answer(1)">Sí</button>'+
- '<button onclick="answer(0)">No</button>'+
- '<button onclick="answer(.5)">No estoy seguro(a)</button>'+
- (idx>0?'<button class="small" onclick="back()">Volver a la anterior</button>':'');
- window.scrollTo(0,0);
+ opt("primary","","Sí","","answer(1)")+opt("","","No","","answer(0)")+opt("","","No estoy seguro(a)","","answer(.5)")+
+ (idx>0?'<button class="opt small no-i" onclick="back()">Volver a la anterior</button>':''));
 }
 function answer(v){ans[idx]=v;idx++;if(idx>=QS.length)result();else quiz()}
 function back(){idx--;quiz()}
@@ -151,6 +214,7 @@ var MSG={
  medio:["Puede ser estafa","Hay señales de alerta. Verifique antes de hacer cualquier cosa."],
  bajo:["Pocas señales de alerta","Por lo que usted cuenta, no vemos señales claras. La prudencia siempre ayuda."]
 };
+var GL={alto:"red",medio:"amber",bajo:"green"};
 function result(){
  var score=0,tips=[],crit=false,i;
  for(i=0;i<QS.length;i++){
@@ -158,36 +222,36 @@ function result(){
   if(v>0)tips.push(QS[i].tip);
   if(v===1&&(i===1||i===0))crit=true;
  }
- show(level(score,crit),tips,[]);
+ show(level(score,crit),tips,[],1);
 }
-function show(lv,tips,sigs){
+function show(lv,tips,sigs,t){
  var m=MSG[lv];
- var html=barra()+'<div class="level '+lv+'"><h2>'+m[0]+'</h2><p>'+m[1]+'</p></div>';
+ var html='<div class="level '+lv+'" role="status"><span class="bd">'+ic(lv)+'</span><div><h2>'+m[0]+'</h2><p>'+m[1]+'</p></div></div>';
  if(sigs.length){
   html+='<h3>Señales que encontramos</h3>';
   sigs.forEach(function(s){html+='<div class="sig"><strong>'+s.n+'</strong><br>'+s.e+'</div>'});
  }
  html+='<h3>Qué hacer</h3><ul>';
- BASE[lv].forEach(function(t){html+='<li>'+t+'</li>'});
+ BASE[lv].forEach(function(x){html+='<li>'+x+'</li>'});
  html+='</ul>';
  if(tips.length){
   html+='<h3>Según lo que usted contestó</h3><ul>';
-  tips.slice(0,4).forEach(function(t){html+='<li>'+t+'</li>'});
+  tips.slice(0,4).forEach(function(x){html+='<li>'+x+'</li>'});
   html+='</ul>';
  }
  html+='<div class="card"><strong>Recuerde:</strong> esta herramienta orienta, no es una garantía. Ante la duda, consulte a su banco o a un familiar.</div>'+
- '<button class="primary" onclick="startQuiz()">Revisar otro caso</button>'+
- '<button onclick="home()">Volver al inicio</button>'+
- '<button class="sos" onclick="sos()">Ya caí en una estafa</button>';
- app.innerHTML=html;window.scrollTo(0,0);
+ opt("primary","quiz","Revisar otro caso","","startQuiz()")+
+ opt("","home","Volver al inicio","","home()")+
+ opt("sos","sos","Ya caí en una estafa","","sos()");
+ view(t,html,GL[lv]);
 }
 
 function textPage(){
- app.innerHTML=barra()+'<h2>Pegue el mensaje aquí</h2>'+
+ view(2,'<h2>Pegue el mensaje aquí</h2>'+
  '<p class="hint">Copie el mensaje que recibió (WhatsApp, SMS o correo) y péguelo abajo. Todo se revisa en su teléfono, no se envía a ningún lado.</p>'+
  '<textarea id="msg" aria-label="Mensaje a revisar" placeholder="Pegue aquí el mensaje..."></textarea>'+
- '<button class="primary" style="margin-top:14px" onclick="analyze()">Revisar mensaje</button>'+
- '<p class="muted" id="err" role="alert"></p>';
+ '<div style="margin-top:14px">'+opt("primary","","Revisar mensaje","","analyze()")+'</div>'+
+ '<p class="muted" id="err" role="alert"></p>');
 }
 function analyze(){
  var t=document.getElementById("msg").value.trim();
@@ -198,12 +262,12 @@ function analyze(){
  });
  var lv=level(score,strong&&sigs.length>1);
  if(!sigs.length){
-  show("bajo",["No encontramos palabras de alerta, pero un mensaje puede ser estafa aunque no las tenga. Si no conoce a quien lo envía, no responda."],[]);
- }else show(lv,[],sigs);
+  show("bajo",["No encontramos palabras de alerta, pero un mensaje puede ser estafa aunque no las tenga. Si no conoce a quien lo envía, no responda."],[],2);
+ }else show(lv,[],sigs,2);
 }
 
 function sos(){
- app.innerHTML=barra()+'<div class="level alto"><h2>Calma, aún se puede actuar</h2><p>Mientras más rápido actúe, mejor. No se culpe: estas personas engañan a mucha gente.</p></div>'+
+ view(3,'<div class="level alto"><span class="bd">'+ic("alto")+'</span><div><h2>Calma, aún se puede actuar</h2><p>Mientras más rápido actúe, mejor. No se culpe: estas personas engañan a mucha gente.</p></div></div>'+
  '<h3>Haga esto ahora, en orden</h3><ul>'+
  '<li><strong>Llame a su banco</strong> al número que está detrás de su tarjeta. Pida bloquear tarjetas, cuentas y claves.</li>'+
  '<li><strong>Cambie sus claves</strong> (banco, correo, WhatsApp) desde un dispositivo seguro.</li>'+
@@ -212,8 +276,7 @@ function sos(){
  '<li><strong>Denuncie.</strong> Puede llamar a la línea 122 de la Fiscalía o al 123 si está en peligro. También existe el CAI Virtual de la Policía Nacional (caivirtual.policia.gov.co).</li>'+
  '<li><strong>Cuéntele a su familia.</strong> Pedir ayuda no es vergüenza.</li></ul>'+
  '<div class="card muted">Los números pueden cambiar. Confirme siempre en la página oficial de la entidad.</div>'+
- '<button onclick="home()">Volver al inicio</button>';
- window.scrollTo(0,0);
+ opt("","home","Volver al inicio","","home()"),"red");
 }
 home();
 </script>
